@@ -1,0 +1,142 @@
+:root{--bg:#06101e;--panel:#0d1b2e;--line:#294564;--text:#eef6ff;--muted:#86a0be;--p1:#28d7ff;--p2:#ff5e91;--accent:#ffe16a;--controls:42px;--strip:40px;--pad-max:118px;--roll-min:150px}*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif;touch-action:manipulation}.app{height:100vh;width:100vw;overflow:hidden;display:grid;grid-template-rows:auto minmax(var(--roll-min),1fr);gap:8px;padding:12px;background:radial-gradient(circle at 50% 0,#17385c,#06101e 56%)}button{color:inherit;font:inherit;border:1px solid var(--line);border-radius:9px;background:#142742;min-width:0}.desktop-head{display:flex;justify-content:space-between;align-items:center}.desktop-head h1{margin:0;color:var(--p1);font-size:1.55rem}.desktop-head p{margin:0;color:var(--muted);font-size:.72rem}.desktop-summary{display:flex;gap:12px}.desktop-summary span{color:var(--accent)}.host-controls,.song-strip{display:none}.player-zone{display:grid;min-height:0;gap:8px}.p1-zone{grid-template-rows:minmax(var(--roll-min),1fr) minmax(70px,var(--pad-max))}.p2-zone{grid-template-rows:minmax(70px,var(--pad-max)) minmax(var(--roll-min),1fr)}.app:not([data-mode="duo"]) .p2-zone{display:none}.app[data-mode="duo"]{grid-template-columns:1fr 1fr}.app[data-mode="duo"] .desktop-head{grid-column:1/-1}.roll-shell{position:relative;min-height:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#0a1728}.player-hud{height:28px;display:flex;align-items:center;gap:10px;padding:0 10px;font-size:.75rem}.player-hud em{margin-left:auto;color:var(--accent);font-style:normal}.p1-zone .player-hud b{color:var(--p1)}.p2-zone .player-hud b{color:var(--p2)}.roll{height:calc(100% - 28px);display:grid;grid-template-rows:repeat(5,minmax(20px,1fr));gap:3px;padding:4px;min-height:0}.lane{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px;min-height:0}.lane label{display:grid;place-items:center;color:var(--muted);font-size:.58rem}.steps{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;min-height:0}.steps i{display:block;border:1px solid #203957;border-radius:3px;background:#10233a;min-width:0;min-height:0}.steps i:nth-child(4n+1){border-left-color:#7192b7}.steps i.note{background:#167e9e;box-shadow:inset 0 0 8px #48e1ff66}.p2-zone .steps i.note{background:#a4325c;box-shadow:inset 0 0 8px #ff82aa66}.steps i.now{outline:2px solid var(--accent);filter:brightness(1.7);z-index:2}.pads{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;min-height:0;max-height:var(--pad-max)}.pads button{padding:3px;min-height:0;font-weight:800}.pads button span{display:block;font-size:1rem}.pads button b{font-size:.56rem}.pads button.hit{background:#fff;color:#07111f;transform:scale(.97)}.overlay{position:fixed;inset:0;z-index:100;background:#000b;display:grid;place-items:center;padding:12px}.overlay[hidden]{display:none}.sheet{width:min(720px,100%);max-height:88vh;overflow:auto;background:#0c192a;border:1px solid #3a5b80;border-radius:14px;padding:12px}.sheet>header{display:flex;justify-content:space-between;align-items:center}.sheet h2{margin:0}.sheet h3{color:var(--accent);font-size:.8rem;margin:10px 0 4px}.sheet section{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}.sheet button{padding:10px;text-align:left}.sheet button small{display:block;color:var(--muted);font-size:.65rem}.sheet #close-sheet{font-size:1.4rem}
+@media (max-width:760px){
+  :root{--roll-min:128px;--pad-max:88px}.app{padding:0;gap:0;grid-template-columns:1fr;grid-template-rows:var(--controls) var(--strip) minmax(var(--roll-min),1fr) minmax(62px,var(--pad-max))}.desktop-head{display:none}.host-controls{display:grid;grid-template-columns:42px 74px 48px 34px 42px 34px;justify-content:center;align-items:center;gap:4px;height:var(--controls);padding:3px;background:#081525;border-bottom:1px solid var(--line)}.host-controls button{height:34px;padding:0}.host-controls b{text-align:center}.song-strip{height:var(--strip);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--line);background:#0b192a;padding:3px 7px}.song-strip button{height:34px;border:0;background:transparent;text-align:left;padding:0;overflow:hidden}.song-strip strong,.song-strip small{display:inline;white-space:nowrap}.song-strip strong{font-size:.78rem}.song-strip small{color:var(--accent);font-size:.65rem;margin-left:8px}.progress-copy{display:flex;gap:7px;color:var(--muted);font-size:.62rem}.player-zone{gap:0}.p1-zone{grid-template-rows:minmax(var(--roll-min),1fr) minmax(62px,var(--pad-max))}.p2-zone{display:none}.roll-shell{border-radius:0;border-left:0;border-right:0}.player-hud{height:22px;padding:0 6px}.roll{height:calc(100% - 22px);padding:3px}.lane{grid-template-columns:38px minmax(0,1fr)}.lane label{font-size:.48rem}.pads{max-height:var(--pad-max);gap:2px;padding:2px;background:#071321}.pads button{border-radius:6px}.pads button span{font-size:.85rem}.pads button b{font-size:.45rem}
+}
+@media (max-width:760px) and (orientation:portrait){
+  .app[data-mode="solo"],.app[data-mode="accelerate"],.app[data-mode="step"]{grid-template-rows:var(--controls) var(--strip) minmax(260px,1fr) minmax(64px,88px)}
+  .app:not([data-mode="duo"]) .p1-zone{grid-template-rows:minmax(260px,1fr) minmax(64px,88px)}
+  .app:not([data-mode="duo"]) .roll{grid-template-columns:repeat(5,1fr);grid-template-rows:1fr;height:calc(100% - 22px)}
+  .app:not([data-mode="duo"]) .lane{grid-template-columns:1fr;grid-template-rows:20px minmax(0,1fr)}
+  .app:not([data-mode="duo"]) .steps{grid-template-columns:1fr;grid-template-rows:repeat(16,1fr)}
+  .app:not([data-mode="duo"]) .steps i:nth-child(4n+1){border-left-color:#203957;border-top-color:#7192b7}
+}
+@media (max-width:760px) and (orientation:landscape){
+  :root{--controls:34px;--strip:30px;--pad-max:62px;--roll-min:100px}.host-controls{height:34px}.host-controls button{height:28px}.song-strip{height:30px}.player-hud{height:18px}.roll{height:calc(100% - 18px)}
+}
+@media (max-width:760px){
+  .app[data-mode="duo"]{display:grid;grid-template-columns:1fr;grid-template-rows:minmax(118px,1fr) minmax(54px,76px) var(--controls) var(--strip) minmax(118px,1fr) minmax(54px,76px);gap:0}
+  .app[data-mode="duo"] .p2-zone{display:contents}.app[data-mode="duo"] .p2-zone .pads{grid-row:1;transform:rotate(180deg);max-height:none}.app[data-mode="duo"] .p2-zone .roll-shell{grid-row:2;transform:rotate(180deg)}
+  .app[data-mode="duo"] .host-controls{grid-row:3}.app[data-mode="duo"] .song-strip{grid-row:4}.app[data-mode="duo"] .p1-zone{display:contents}.app[data-mode="duo"] .p1-zone .roll-shell{grid-row:5}.app[data-mode="duo"] .p1-zone .pads{grid-row:6;max-height:none}
+  .app[data-mode="duo"] .lane{grid-template-columns:36px minmax(0,1fr)}.app[data-mode="duo"] .player-hud{height:18px}.app[data-mode="duo"] .roll{height:calc(100% - 18px)}
+}
+@media (min-width:761px){.app[data-mode="solo"],.app[data-mode="accelerate"],.app[data-mode="step"]{grid-template-rows:auto minmax(420px,1fr)}.app:not([data-mode="duo"]) .p1-zone{grid-template-rows:minmax(360px,1fr) 100px}.app[data-mode="duo"] .p1-zone,.app[data-mode="duo"] .p2-zone{min-height:500px}}
+
+/* Independent effect layer: never participates in roll sizing */
+.roll-shell{isolation:isolate}.roll{position:relative;z-index:2}.effect-layer{position:absolute;inset:28px 0 0;z-index:3;pointer-events:none;overflow:hidden}.character-art{position:absolute;width:74px;height:88px;right:4%;bottom:4%;object-fit:contain;filter:drop-shadow(0 3px 4px #0008);transition:transform 90ms ease}.p2-zone .character-art{right:auto;left:4%}.effect-layer[data-pose="jump"] .character-art{transform:translateY(-13px)}.effect-layer[data-pose="fall"] .character-art{transform:translateY(8px) rotate(72deg)}.rope-arc{position:absolute;width:94px;height:94px;right:calc(4% - 10px);bottom:0;border:3px solid transparent;border-top-color:#a9eaff;border-radius:50%;opacity:.72;animation:ropeSpin .48s linear infinite}.p2-zone .rope-arc{right:auto;left:calc(4% - 10px)}@keyframes ropeSpin{to{transform:rotate(360deg)}}
+.fallback-character{display:none;position:absolute;right:6%;bottom:9%;width:35px;height:58px}.p2-zone .fallback-character{right:auto;left:6%}.fallback-character i{position:absolute;left:9px;top:0;width:18px;height:18px;border-radius:50%;background:#ffcfaa;border:3px solid var(--p1)}.p2-zone .fallback-character i{border-color:var(--p2)}.fallback-character b{position:absolute;left:8px;top:18px;width:20px;height:25px;border-radius:7px;background:#263a56}.fallback-character span{position:absolute;left:5px;top:40px;width:5px;height:18px;background:var(--p1);transform:rotate(15deg)}.fallback-character span:last-child{left:26px;transform:rotate(-15deg)}.p2-zone .fallback-character span{background:var(--p2)}.asset-missing .character-art{display:none}.asset-missing .fallback-character{display:block}.app[data-effect="none"] .effect-layer{display:none}.app[data-effect="boxing"] .rope-arc{display:none}.app[data-effect="boxing"] .character-art{width:82px;height:92px}
+@media(max-width:760px){.effect-layer{inset:22px 0 0}.character-art{width:48px;height:58px;right:2%;opacity:.84}.p2-zone .character-art{left:2%}.rope-arc{width:62px;height:62px;right:calc(2% - 7px)}.p2-zone .rope-arc{left:calc(2% - 7px)}.fallback-character{transform:scale(.72);transform-origin:bottom right}}
+@media(max-width:760px) and (orientation:portrait){.app:not([data-mode="duo"]) .character-art{width:62px;height:76px;right:3%;bottom:2%}.app:not([data-mode="duo"]) .rope-arc{width:78px;height:78px;right:calc(3% - 8px)}}
+
+/* Experimental discrete note motion. Fixed cells change state; nothing scrolls. */
+.app[data-visual="cascade"] .steps i{background:#0b192a;box-shadow:none;outline:0;opacity:.38}
+.app[data-visual="cascade"] .steps i.note.ghost{opacity:.42;background:#2aa8c9;box-shadow:0 0 5px #28d7ff55}
+.app[data-visual="cascade"] .p2-zone .steps i.note.ghost{background:#c74174;box-shadow:0 0 5px #ff5e9155}
+.app[data-visual="cascade"] .steps i.note.due{opacity:1;background:#ffe16a;box-shadow:0 0 8px #ffe16aaa;outline:2px solid #fff}
+.app[data-visual="cascade"] .steps i.note:nth-last-child(-n+4){opacity:.68}
+.app[data-visual="cascade"] .steps i.note:nth-last-child(-n+2){opacity:.86}
+@media (prefers-reduced-motion:reduce){.rope-arc{animation:none}.character-art{transition:none}}
+
+/* Judgment edge: horizontal = left, solo portrait = bottom. */
+.app[data-visual="cascade"] .steps{position:relative}
+.app[data-visual="cascade"] .steps::before{content:"HIT";position:absolute;z-index:5;pointer-events:none;left:0;top:0;bottom:0;width:3px;background:#ffe16a;box-shadow:0 0 7px #ffe16aaa;color:#ffe16a;font-size:0}
+@media(max-width:760px) and (orientation:portrait){
+  .app[data-visual="cascade"]:not([data-mode="duo"]) .steps::before{left:0;right:0;top:auto;bottom:0;width:auto;height:3px}
+}
+
+/* BPM-synchronised four-beat count-in on the fixed roll cells. */
+.steps i.count-note{opacity:.96!important;outline:2px solid #fff!important;position:relative;transition:background .12s,box-shadow .12s,transform .12s}
+.steps i.count-note[data-count]::after{content:attr(data-count);position:absolute;inset:0;display:grid;place-items:center;color:#07111f;font-weight:900;font-size:clamp(.55rem,1.8vw,1rem)}
+.steps i.count-note[data-count="1"]{background:#8ee8ff!important;box-shadow:0 0 7px #8ee8ffaa!important}
+.steps i.count-note[data-count="2"]{background:#5aa7ff!important;box-shadow:0 0 8px #5aa7ffbb!important}
+.steps i.count-note[data-count="3"]{background:#a879ff!important;box-shadow:0 0 9px #a879ffcc!important}
+.steps i.count-note[data-count="4"]{background:#ffe16a!important;box-shadow:0 0 14px #ffe16aff!important;transform:scale(1.1);z-index:7}
+.steps i.count-note[data-count="3"]::after{color:#fff;text-shadow:0 1px 2px #32196d}
+.steps i.count-note[data-count="4"]::after{font-size:clamp(.62rem,2vw,1.1rem)}
+
+
+/* Notes from the next rhythm are already projected into the same roll. */
+.app[data-visual="cascade"] .steps i.next-pattern{box-shadow:0 0 7px #8cecff77}
+.app[data-visual="cascade"] .p2-zone .steps i.next-pattern{box-shadow:0 0 7px #ff8eaf77}
+
+/* First rhythm notes share the count-in roll before step 0. */
+.app[data-visual="cascade"] .steps i.first-pattern{box-shadow:0 0 7px #8cecff77}
+.app[data-visual="cascade"] .p2-zone .steps i.first-pattern{box-shadow:0 0 7px #ff8eaf77}
+
+/* Keep characters away from the bottom judgment edge in solo portrait. */
+@media(max-width:760px) and (orientation:portrait){
+  .app:not([data-mode="duo"]) .character-art{
+    right:3%;
+    left:auto;
+    top:3%;
+    bottom:auto;
+    width:58px;
+    height:70px;
+    transform-origin:center;
+  }
+  .app:not([data-mode="duo"]) .rope-arc{
+    right:calc(3% - 8px);
+    left:auto;
+    top:0;
+    bottom:auto;
+    width:74px;
+    height:74px;
+  }
+  .app:not([data-mode="duo"]) .fallback-character{
+    right:5%;
+    left:auto;
+    top:5%;
+    bottom:auto;
+    transform:scale(.72);
+    transform-origin:top right;
+  }
+  .app:not([data-mode="duo"]) .effect-layer[data-pose="jump"] .character-art{transform:translateY(-7px)}
+  .app:not([data-mode="duo"]) .effect-layer[data-pose="fall"] .character-art{transform:translateY(7px) rotate(72deg)}
+}
+
+/* 1531 base: iPhone uses vertical rolls. Solo = 16 cells; two-player modes = 8 cells for P1 and 8 cells for P2. */
+@media (max-width:760px){
+  .roll{grid-template-columns:repeat(5,1fr)!important;grid-template-rows:1fr!important}
+  .lane{grid-template-columns:1fr!important;grid-template-rows:18px minmax(0,1fr)!important}
+  .steps{grid-template-columns:1fr!important;grid-template-rows:repeat(16,1fr)!important}
+  .app[data-roll-cells="8"] .steps{grid-template-rows:repeat(8,1fr)!important}
+  .steps i:nth-child(4n+1){border-left-color:#203957!important;border-top-color:#7192b7}
+  .app[data-visual="cascade"] .steps::before{left:0;right:0;top:auto;bottom:0;width:auto;height:3px}
+
+  .app[data-mode="duo"],.app[data-mode="accelerate"],.app[data-mode="step"]{
+    display:grid;grid-template-columns:1fr;
+    grid-template-rows:minmax(54px,76px) minmax(0,1fr) var(--controls) var(--strip) minmax(0,1fr) minmax(54px,76px);
+    gap:0
+  }
+  .app[data-mode="duo"] .p2-zone,.app[data-mode="accelerate"] .p2-zone,.app[data-mode="step"] .p2-zone{display:contents}
+  .app[data-mode="duo"] .p2-zone .pads,.app[data-mode="accelerate"] .p2-zone .pads,.app[data-mode="step"] .p2-zone .pads{grid-row:1;transform:rotate(180deg);max-height:none}
+  .app[data-mode="duo"] .p2-zone .roll-shell,.app[data-mode="accelerate"] .p2-zone .roll-shell,.app[data-mode="step"] .p2-zone .roll-shell{grid-row:2;transform:rotate(180deg)}
+  .app[data-mode="duo"] .host-controls,.app[data-mode="accelerate"] .host-controls,.app[data-mode="step"] .host-controls{grid-row:3}
+  .app[data-mode="duo"] .song-strip,.app[data-mode="accelerate"] .song-strip,.app[data-mode="step"] .song-strip{grid-row:4}
+  .app[data-mode="duo"] .p1-zone,.app[data-mode="accelerate"] .p1-zone,.app[data-mode="step"] .p1-zone{display:contents}
+  .app[data-mode="duo"] .p1-zone .roll-shell,.app[data-mode="accelerate"] .p1-zone .roll-shell,.app[data-mode="step"] .p1-zone .roll-shell{grid-row:5}
+  .app[data-mode="duo"] .p1-zone .pads,.app[data-mode="accelerate"] .p1-zone .pads,.app[data-mode="step"] .p1-zone .pads{grid-row:6;max-height:none}
+}
+
+/* Roll lane names are redundant with the drum pads. */
+.lane{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+.lane>label{display:none!important}
+.steps{grid-column:1!important;grid-row:1!important}
+
+
+#bpm-label{cursor:pointer;user-select:none;touch-action:manipulation;transition:color .12s,background .12s,box-shadow .12s,transform .08s;border-radius:6px;padding:4px 6px}
+#bpm-label:active{transform:scale(.94)}
+#bpm-label[data-tap-stage="1"]{color:#77c7ff;background:#12314a;box-shadow:0 0 0 1px #77c7ff66}
+#bpm-label[data-tap-stage="2"]{color:#70e1c0;background:#123d35;box-shadow:0 0 0 1px #70e1c066}
+#bpm-label[data-tap-stage="3"]{color:#ffe16a;background:#493f14;box-shadow:0 0 0 1px #ffe16a77}
+#bpm-label[data-tap-stage="4"]{color:#fff;background:#7b3fe4;box-shadow:0 0 8px #9d6cff}
+
+/* Song-section boundary marker: preserve note colors and add a labeled boundary. */
+.steps i.section-start{position:relative;box-shadow:inset 4px 0 0 #ffe16a,0 0 7px #ffe16a55;background-image:linear-gradient(90deg,#ffe16a24,transparent 58%)}
+.steps i.section-start[data-section]::after{content:attr(data-section);position:absolute;z-index:8;left:3px;top:2px;max-width:calc(100% - 5px);padding:1px 3px;border-radius:4px;background:#ffe16a;color:#161109;font-size:clamp(7px,.58rem,10px);font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+@media (max-width:760px) and (orientation:portrait){.steps i.section-start{box-shadow:inset 0 4px 0 #ffe16a,0 0 7px #ffe16a55;background-image:linear-gradient(180deg,#ffe16a24,transparent 58%)}.steps i.section-start[data-section]::after{left:2px;top:2px;writing-mode:horizontal-tb}}
+
+.music-settings{display:grid;gap:8px}.music-settings>small{opacity:.72;margin-top:-5px}.music-setting{display:grid;grid-template-columns:minmax(88px,.8fr) minmax(0,1.8fr);align-items:center;gap:8px;font-weight:800}.music-setting select{width:100%;min-width:0;padding:9px 10px;border:1px solid #ffffff2c;border-radius:8px;background:#111b2d;color:#fff;font:inherit}.music-setting select:focus{outline:2px solid #77c7ff}
+
+.sheet .song-choice{display:grid;grid-template-columns:1fr auto;align-items:start;gap:4px 10px}.sheet .song-choice>b{font-size:.9rem}.sheet .song-choice>small{grid-column:1/-1;line-height:1.55}.sheet .song-choice>em{grid-column:2;grid-row:1;color:var(--muted);font-size:.62rem;font-style:normal}.sheet button.selected{border-color:var(--accent);background:#253452;box-shadow:inset 0 0 0 1px var(--accent)}.sheet button.selected>em{color:var(--accent);font-weight:900}
+
+.play-breadcrumb{display:block;color:var(--accent);font-size:.58rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:1px}.picker-help{grid-column:1/-1;margin:0 0 4px;color:var(--muted);font-size:.7rem;line-height:1.45}.practice-heading{margin-top:16px!important;border-top:1px solid var(--line);padding-top:12px}.sheet .pattern-choice{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:start}.sheet .pattern-choice>b{font-size:.82rem}.sheet .pattern-choice>small{grid-column:1;display:block}.sheet .pattern-choice>em{grid-column:2;grid-row:1/3;color:var(--muted);font-size:.62rem;font-style:normal;align-self:center}.sheet button.selected{position:relative;background:#332f12;border:2px solid var(--accent);box-shadow:0 0 0 2px #ffe16a33,inset 0 0 12px #ffe16a18}.sheet button.selected:before{content:'次に演奏';position:absolute;top:-9px;left:8px;background:var(--accent);color:#09111c;border-radius:8px;padding:1px 6px;font-size:.55rem;font-weight:900}.sheet button.selected>em{color:var(--accent);font-weight:900}
