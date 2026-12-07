@@ -1,0 +1,25 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#07111f"><title>Finger Drum Rhythm Lab</title><link rel="stylesheet" href="style.css"></head><body>
+<main id="app" class="app" data-mode="solo" data-running="false">
+  <header class="desktop-head"><div><h1>FINGER DRUM</h1><p>RHYTHM DRUM LAB</p></div><div class="desktop-summary"><b id="desktop-pattern">8ビート・ベーシック</b><span id="desktop-section">Aメロ</span></div></header>
+  <section id="p2-zone" class="player-zone p2-zone" aria-label="P2演奏エリア">
+    <div class="pads" id="p2-pads"></div>
+    <div class="roll-shell"><div class="player-hud"><b>P2</b><span id="p2-score">0</span><em id="p2-judge">READY</em></div><div class="roll horizontal-roll" id="p2-roll"></div><div class="effect-layer" id="p2-effect" aria-hidden="true"><div class="rope-arc"></div><img class="character-art" src="assets/rope-p2-normal.svg" alt=""><div class="fallback-character"><i></i><b></b><span></span><span></span></div></div></div>
+  </section>
+  <section class="host-controls" aria-label="ホスト操作">
+    <button id="menu-button" aria-expanded="false">☰</button>
+    <button id="mode-button">ひとり</button><button id="roll-axis-button" type="button">縦ロール</button>
+    <button id="start-button" class="primary">▶</button>
+    <button id="pause-button" aria-label="一時停止" title="一時停止（Esc）">Ⅱ</button>
+    <button id="autoplay-button" aria-pressed="false" title="お手本演奏">AUTO</button>
+    <button id="bpm-down">−</button><b id="bpm-label">75</b><button id="bpm-up">＋</button>
+  </section>
+  <section class="song-strip" aria-label="曲進行">
+    <button id="rhythm-button" aria-expanded="false"><span id="play-breadcrumb" class="play-breadcrumb">曲構成 › スタンダード › 1小節目</span><strong id="pattern-name">8ビート・ベーシック</strong><small id="section-name">Aメロ</small></button>
+    <div class="progress-copy"><span id="bar-label">1/8</span><span id="next-label">NEXT Aメロ</span></div>
+  </section>
+  <section id="p1-zone" class="player-zone p1-zone" aria-label="P1演奏エリア">
+    <div class="roll-shell"><div class="player-hud"><b>P1</b><span id="p1-score">0</span><em id="p1-judge">READY</em></div><div class="roll" id="p1-roll"></div><div class="effect-layer" id="p1-effect" aria-hidden="true"><div class="rope-arc"></div><img class="character-art" src="assets/rope-p1-normal.svg" alt=""><div class="fallback-character"><i></i><b></b><span></span><span></span></div></div></div>
+    <div class="pads" id="p1-pads"></div>
+  </section>
+  <div id="overlay" class="overlay" hidden><div class="sheet"><header><h2 id="sheet-title">メニュー</h2><button id="close-sheet">×</button></header><div id="sheet-content"></div></div></div>
+</main><script src="app.js"></script></body></html>
